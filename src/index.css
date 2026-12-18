@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* Design tokens, taken from the Figma template ("Portfolio" frame). Each becomes a
+   utility: bg-bg, bg-surface, text-muted, text-soft, border-line, font-display, etc. */
+@theme {
+  --color-bg: #11071f;
+  --color-surface: #1a0b2e;
+  --color-surface-2: #231139;
+  --color-line: #2f1d4a;
+  --color-edge: #4f228d;      /* card top strip, outlined buttons */
+  --color-ink: #ffffff;
+  --color-soft: #ccd6f6;      /* project titles and descriptions */
+  --color-muted: #a99cc2;
+  --color-accent: #9857d3;    /* "Featured Project" labels, links */
+  --color-accent-deep: #7127ba; /* highlighted name */
+  --color-accent-3: #00c0fd;  /* focus ring only */
+
+  --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Preahvihear", "Poppins", system-ui, sans-serif;
+
+  --container-site: 1140px;
+  --container-prose: 760px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+  @media (width >= 48rem) {
+    html { scroll-padding-top: 113px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-bg font-sans text-[17px] leading-[1.65] text-ink antialiased;
+  }
+  a { text-underline-offset: 3px; }
+  :focus-visible {
+    @apply rounded outline-2 outline-offset-3 outline-accent-3;
+  }
+}
+
+/* Primary button fill. */
+@utility bg-gradient {
+  background-image: linear-gradient(90deg, var(--color-accent-deep), var(--color-accent));
+}
+
+/* Highlighted words in headings: the template uses plain purple, no rainbow. */
+@utility gradient-text {
+  color: var(--color-accent);
+}
+
+/* Work experience card: diagonal dark → bright → dark purple, 15px corners. */
+@utility card-gradient {
+  background-image: linear-gradient(106deg, #130428 0.6%, #251043 16.3%, #38126d 29.3%, #261045 45.7%, #190634 54.4%);
+  box-shadow: 4px 7px 26px 0 rgb(0 0 0 / 0.12);
+  border-top: 2px solid var(--color-edge);
+}
+
+/* Frosted project text card. */
+@utility glass {
+  background-color: rgb(26 11 46 / 0.6);
+  background-image: radial-gradient(ellipse at 15% 20%, rgb(118 60 172 / 0.2), rgb(110 191 244 / 0.05) 60%, transparent 80%);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+}
+
+/* Soft purple glow placed behind a section (absolutely positioned, decorative). */
+@utility glow {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(118 60 172 / 0.55), rgb(50 15 133 / 0));
+}
