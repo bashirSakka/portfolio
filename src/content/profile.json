@@ -1,0 +1,14 @@
+{
+  "name": "Bashir Sakka",
+  "role": "Full-stack developer",
+  "intro": "I build web apps, internal business tools and the mobile apps that go with them, in TypeScript, React and Node.js on MySQL, plus Flutter for mobile.",
+  "about": {
+    "text": "Two or three sentences: what you build, who you build it for, and where you work now.",
+    "todo": true
+  },
+  "portrait": "",
+  "workPhoto": "",
+  "resume": "/Bashir-Sakka-Resume.pdf",
+  "email": { "address": "you@example.com", "todo": true },
+  "source": "https://github.com/bashirSakka/portfolio"
+}

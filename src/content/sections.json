@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "id": "skills",
+      "label": "Skills",
+      "visible": true,
+      "eyebrow": "My stack",
+      "title": "Tools I ship with every week",
+      "intro": "One language across the web, the API and the database layer, plus Flutter when the product needs a mobile app."
+    },
+    { "id": "about", "label": "About", "visible": true, "eyebrow": "About me", "title": "", "intro": "" },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "visible": true,
+      "eyebrow": "My work",
+      "title": "Featured projects",
+      "intro": "What each project solves, how it's built, and the bug that took longest to fix."
+    },
+    { "id": "experience", "label": "Experience", "visible": true, "eyebrow": "Experience", "title": "Where I've worked", "intro": "" },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "visible": true,
+      "eyebrow": "Let's talk",
+      "title": "Got a project in mind?",
+      "intro": "I'm open to full-stack roles and freelance work. Email is the quickest way to reach me."
+    }
+  ]
+}

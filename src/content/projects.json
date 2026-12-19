@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "type": "Full-stack app",
+      "title": "Project one",
+      "problem": "Who it's for and the bottleneck it removes.",
+      "architecture": "Why this database, framework and hosting, and what you skipped.",
+      "hardestBug": "One real failure mode and how you fixed it.",
+      "tags": ["React", "Node.js", "MySQL"],
+      "live": "#",
+      "source": "#",
+      "image": "",
+      "todo": true
+    },
+    {
+      "type": "Backend / mobile",
+      "title": "Project two",
+      "problem": "Who it's for and the bottleneck it removes.",
+      "architecture": "Why this database, framework and hosting, and what you skipped.",
+      "hardestBug": "One real failure mode and how you fixed it.",
+      "tags": ["Flutter", "Express", "Prisma"],
+      "live": "#",
+      "source": "#",
+      "image": "",
+      "todo": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "items": [
+    { "value": "X+", "label": "Years building software", "todo": true },
+    { "value": "X", "label": "Apps shipped", "todo": true },
+    { "value": "X", "label": "Clients or teams", "todo": true }
+  ]
+}

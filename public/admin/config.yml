@@ -1,0 +1,165 @@
+# Sveltia CMS config: what the admin panel at /admin can edit.
+# Each "file" below is one JSON file in src/content/. Saving in the admin commits that
+# file to GitHub; the host then rebuilds the site (about a minute).
+# Docs: https://github.com/sveltia/sveltia-cms
+
+backend:
+  name: github
+  repo: bashirSakka/portfolio
+  # The branch your host deploys from.
+  branch: main
+
+# Uploaded images go to public/uploads and are served from /uploads.
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: content
+    label: Portfolio
+    format: json
+    editor:
+      preview: false
+    files:
+      # ---------------------------------------------------------------- Profile
+      - name: profile
+        label: Profile
+        file: src/content/profile.json
+        fields:
+          - { name: name, label: Full name, widget: string }
+          - { name: role, label: Role, widget: string, hint: "Shown under your name, e.g. Full-stack developer" }
+          - { name: intro, label: Hero intro, widget: text }
+          - name: about
+            label: About text
+            widget: object
+            fields:
+              - { name: text, label: Text, widget: text }
+              - { name: todo, label: Still a placeholder, widget: boolean, default: false, required: false }
+          - { name: portrait, label: Portrait (hero), widget: image, required: false, hint: "A transparent cut-out works best. Leave empty for a placeholder." }
+          - { name: workPhoto, label: Photo at work (About), widget: image, required: false }
+          - { name: resume, label: Resume PDF, widget: file, hint: "Linked from the Download CV button." }
+          - name: email
+            label: Email
+            widget: object
+            fields:
+              - { name: address, label: Address, widget: string }
+              - { name: todo, label: Still a placeholder, widget: boolean, default: false, required: false }
+          - { name: source, label: Site source repo URL, widget: string, hint: "The Source link in the footer." }
+
+      # ------------------------------------------------------------------ Links
+      - name: links
+        label: Links
+        file: src/content/links.json
+        fields:
+          - name: items
+            label: Profile links
+            label_singular: Link
+            widget: list
+            summary: "{{label}} — {{url}}"
+            hint: "Round icons in the hero and footer, in this order. Your email is added after them automatically."
+            fields:
+              - { name: label, label: Label, widget: string, hint: "Read out by screen readers, e.g. GitHub" }
+              - { name: url, label: URL, widget: string }
+              - name: icon
+                label: Icon
+                widget: select
+                default: link
+                # Keys must match linkIcons in src/lib/icons.ts.
+                options: [github, linkedin, x, instagram, youtube, dribbble, behance, medium, devto, stackoverflow, website, link]
+              - { name: todo, label: Still a placeholder, widget: boolean, default: false, required: false }
+
+      # --------------------------------------------------------------- Sections
+      - name: sections
+        label: Sections
+        file: src/content/sections.json
+        fields:
+          - name: items
+            label: Sections
+            label_singular: Section
+            widget: list
+            allow_add: false
+            allow_remove: false
+            summary: "{{label}} ({{id}}) · visible: {{visible}}"
+            hint: "Drag to reorder sections on the page and in the menu. The hero always comes first."
+            fields:
+              - { name: id, label: Section, widget: select, options: [skills, about, projects, experience, contact] }
+              - { name: label, label: Menu label, widget: string }
+              - { name: visible, label: Show on page, widget: boolean, default: true }
+              - { name: eyebrow, label: Small label above heading, widget: string, required: false }
+              - { name: title, label: Heading, widget: string, required: false, hint: "Not used by About, whose heading is your name." }
+              - { name: intro, label: Intro text, widget: text, required: false }
+
+      # ------------------------------------------------------------------ Stack
+      - name: stack
+        label: Skills
+        file: src/content/stack.json
+        fields:
+          - name: items
+            label: Tools
+            label_singular: Tool
+            widget: list
+            summary: "{{name}}"
+            hint: "The first four show as cards with a logo; the rest are listed on one line after Also."
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: use, label: Used for, widget: string, required: false, hint: "Only shown on the first four." }
+              - name: icon
+                label: Logo
+                widget: select
+                required: false
+                # Keys must match techIcons in src/lib/icons.ts.
+                options: [typescript, javascript, react, nextjs, vue, nodejs, express, flutter, dart, python, php, laravel, mysql, postgresql, mongodb, redis, prisma, firebase, supabase, tailwind, docker, aws, git, figma]
+
+      # ------------------------------------------------------------------ Stats
+      - name: stats
+        label: Stats
+        file: src/content/stats.json
+        fields:
+          - name: items
+            label: Stats
+            label_singular: Stat
+            widget: list
+            summary: "{{value}} {{label}}"
+            hint: "Shown under the About text. The first one also floats on the About photo."
+            fields:
+              - { name: value, label: Value, widget: string, hint: "e.g. 5+" }
+              - { name: label, label: Label, widget: string }
+              - { name: todo, label: Still a placeholder, widget: boolean, default: false, required: false }
+
+      # ------------------------------------------------------------- Experience
+      - name: experience
+        label: Experience
+        file: src/content/experience.json
+        fields:
+          - name: items
+            label: Jobs
+            label_singular: Job
+            widget: list
+            summary: "{{role}} — {{meta}}"
+            fields:
+              - { name: role, label: Role, widget: string }
+              - { name: meta, label: Company and dates, widget: string, hint: "e.g. Acme · 2022 – now" }
+              - { name: outcome, label: Shipped outcome, widget: text, hint: "One result, ideally with a number." }
+              - { name: todo, label: Still a placeholder, widget: boolean, default: false, required: false }
+
+      # --------------------------------------------------------------- Projects
+      - name: projects
+        label: Projects
+        file: src/content/projects.json
+        fields:
+          - name: items
+            label: Projects
+            label_singular: Project
+            widget: list
+            summary: "{{title}} — {{type}}"
+            hint: "2–4 projects work best. Drag to reorder."
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: type, label: Type, widget: string, hint: "e.g. Full-stack app" }
+              - { name: image, label: Screenshot, widget: image, required: false }
+              - { name: problem, label: Problem, widget: text, hint: "Who it's for and the bottleneck it removes." }
+              - { name: architecture, label: Architecture, widget: text, hint: "Why this database, framework and hosting, and what you skipped." }
+              - { name: hardestBug, label: Hardest bug, widget: text, hint: "One real failure mode and how you fixed it." }
+              - { name: tags, label: Tags, widget: list, hint: "Comma-separated, e.g. React, Node.js" }
+              - { name: live, label: Live demo URL, widget: string }
+              - { name: source, label: Source repo URL, widget: string }
+              - { name: todo, label: Still a placeholder, widget: boolean, default: false, required: false }
