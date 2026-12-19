@@ -1,18 +1,41 @@
 import { useEffect, useState } from "react";
 import { profile } from "../data";
-import { Container, cx, external } from "./ui";
-import { GitHubIcon, LinkedInIcon } from "./icons";
+import { Container, Logo, buttonClass, cx } from "./ui";
+import { DownloadIcon } from "./icons";
 
-const links = [
+export const navLinks = [
+  ["Home", "#main"],
+  ["Skills", "#skills"],
   ["About", "#about"],
-  ["Experience", "#experience"],
-  ["Stack", "#stack"],
   ["Projects", "#projects"],
+  ["Experience", "#experience"],
   ["Contact", "#contact"],
-];
+] as const;
+
+/** Tracks which section is on screen so the nav can underline it. */
+function useActiveSection() {
+  const [active, setActive] = useState("#main");
+  useEffect(() => {
+    const ids = navLinks.map(([, h]) => h.slice(1));
+    const onScroll = () => {
+      let current = "#main";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 120) current = `#${id}`;
+      }
+      if (window.scrollY < 40) current = "#main";
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return active;
+}
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const active = useActiveSection();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -21,11 +44,15 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-10 bg-surface shadow-[0_6px_22px_-3px_rgb(0_0_0/0.1)]">
+    <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur">
       <Container>
-        <nav aria-label="Main" className="flex min-h-18 items-center justify-between gap-6 md:min-h-[113px]">
-          <a href="#main" className="font-display text-2xl no-underline">
-            BS
+        <nav aria-label="Main" className="flex min-h-18 items-center justify-between gap-6 md:min-h-21">
+          <a href="#main" className="flex items-center gap-2.5 no-underline">
+            <Logo />
+            <span className="leading-tight">
+              <span className="block text-[15px] font-semibold text-ink">{profile.name}</span>
+              <span className="block text-xs text-muted">{profile.role}</span>
+            </span>
           </a>
 
           <button
@@ -33,7 +60,7 @@ export default function Header() {
             aria-expanded={open}
             aria-controls="nav-menu"
             onClick={() => setOpen((o) => !o)}
-            className="inline-flex min-h-11 items-center rounded-full border border-line px-4 md:hidden"
+            className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm font-medium text-ink lg:hidden"
           >
             {open ? "Close" : "Menu"}
           </button>
@@ -43,37 +70,30 @@ export default function Header() {
             onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}
             className={cx(
               open ? "flex" : "hidden",
-              "absolute inset-x-0 top-18 flex-col items-start gap-2 bg-surface px-5 pt-4 pb-6 shadow-[0_6px_22px_-3px_rgb(0_0_0/0.1)]",
-              "md:static md:flex md:flex-row md:items-center md:gap-10 md:bg-transparent md:p-0 md:shadow-none",
+              "absolute inset-x-0 top-full flex-col items-start gap-3 border-b border-line bg-white px-5 pt-2 pb-6",
+              "lg:static lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:border-0 lg:bg-transparent lg:p-0 lg:pl-10",
             )}
           >
-            <ul className="flex flex-col md:flex-row md:gap-8">
-              {links.map(([label, href]) => (
+            <ul className="flex flex-col lg:mx-auto lg:flex-row lg:gap-8">
+              {navLinks.map(([label, href]) => (
                 <li key={href}>
-                  <a href={href} className="inline-block py-2.5 text-[15px] font-medium no-underline opacity-85 hover:opacity-100">
+                  <a
+                    href={href}
+                    aria-current={active === href ? "location" : undefined}
+                    className={cx(
+                      "relative inline-block py-2.5 text-sm font-medium no-underline transition-colors",
+                      "after:absolute after:bottom-1 after:left-1/2 after:h-0.5 after:w-4 after:-translate-x-1/2 after:rounded after:bg-accent after:opacity-0 after:transition-opacity",
+                      active === href ? "text-accent after:opacity-100" : "text-ink hover:text-accent",
+                    )}
+                  >
                     {label}
                   </a>
                 </li>
               ))}
             </ul>
-            <ul aria-label="Profiles" className="flex gap-4">
-              <li>
-                <a href={profile.github} {...external} rel="me noopener" aria-label="GitHub" className="grid size-11 place-items-center text-muted hover:text-ink">
-                  <GitHubIcon />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={profile.linkedin.url}
-                  {...external}
-                  rel="me noopener"
-                  aria-label="LinkedIn"
-                  className={cx("grid size-11 place-items-center text-muted hover:text-ink", profile.linkedin.todo && "todo")}
-                >
-                  <LinkedInIcon />
-                </a>
-              </li>
-            </ul>
+            <a href={profile.resume} download className={buttonClass("solid")}>
+              Download CV <DownloadIcon />
+            </a>
           </div>
         </nav>
       </Container>

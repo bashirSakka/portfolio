@@ -1,63 +1,85 @@
-import { projects, type Project } from "../data";
-import { Placeholder, Section, cx, external } from "./ui";
+import { profile, projects, type Project } from "../data";
+import { Container, Heading, Placeholder, cx, external } from "./ui";
+import { ArrowRight } from "./icons";
+import { motion } from "motion/react";
+import { Stagger, fadeUp, hoverLift } from "./motion";
 
-function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
-  const p = project;
+function ProjectCard({ project: p }: { project: Project }) {
   return (
-    <article className="relative isolate grid items-center gap-6 md:grid-cols-[1.1fr_1fr] md:gap-14 [&+&]:mt-16 md:[&+&]:mt-24">
-      <div aria-hidden="true" className={cx("glow top-1/2 h-[600px] w-[560px] -translate-y-1/2", flip ? "-left-40" : "-right-40")} />
-      <div className={cx(flip && "md:order-2")}>
-        {p.image ? (
-          <img src={p.image} alt={`${p.title} screenshot`} className="aspect-[16/10] w-full rounded-2xl object-cover" />
-        ) : (
-          <Placeholder label="Project screenshot" />
-        )}
-      </div>
-      <div className={cx(p.todo && "todo")}>
-        <div className={cx(flip && "md:text-right")}>
-          <p className="text-base font-semibold tracking-[0.02em] text-accent">{p.type}</p>
-          <h3 className="mt-1 text-[clamp(1.6rem,3vw,2.125rem)] leading-tight font-semibold tracking-[0.02em] text-soft">{p.title}</h3>
+    <motion.article variants={fadeUp} {...hoverLift} className={cx("flex flex-col overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-line", p.todo && "todo")}>
+      {p.image ? (
+        <img src={p.image} alt={`${p.title} screenshot`} className="aspect-[16/8] w-full object-cover" />
+      ) : (
+        <Placeholder label="Project screenshot" className="aspect-[16/8] border-0! bg-night! text-white/50!" />
+      )}
+
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h3 className="text-lg font-semibold">{p.title}</h3>
+            <p className="text-[13px] text-muted">{p.type}</p>
+          </div>
+          <a
+            href={p.live}
+            {...external}
+            aria-label={`${p.title} live demo`}
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-tint text-accent no-underline transition hover:bg-accent hover:text-white"
+          >
+            <ArrowRight />
+          </a>
         </div>
-        <dl className="glass mt-5 grid gap-3 rounded-[14px] p-6 text-soft">
+
+        <dl className="mt-5 grid gap-3 border-t border-line pt-5 text-sm">
           {[
             ["Problem", p.problem],
             ["Architecture", p.architecture],
             ["Hardest bug", p.hardestBug],
           ].map(([term, desc]) => (
             <div key={term}>
-              <dt className="text-sm font-semibold text-ink">{term}</dt>
-              <dd className="mt-0.5">{desc}</dd>
+              <dt className="font-semibold text-ink">{term}</dt>
+              <dd>{desc}</dd>
             </div>
           ))}
         </dl>
-        <ul className="mt-5 flex flex-wrap gap-2">
-          {p.tags.map((t) => (
-            <li key={t} className="rounded-full bg-surface-2 px-3 py-1 text-[13px] text-muted">
-              {t}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-5 flex gap-6 font-medium text-accent">
-          <a href={p.live} {...external} className="inline-flex min-h-11 items-center">
-            Live demo ↗
-          </a>
-          <a href={p.source} {...external} className="inline-flex min-h-11 items-center">
+
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
+          <ul className="flex flex-wrap gap-2">
+            {p.tags.map((t) => (
+              <li key={t} className="rounded-full bg-tint px-3 py-1 text-xs text-body">
+                {t}
+              </li>
+            ))}
+          </ul>
+          <a href={p.source} {...external} className="inline-flex min-h-11 items-center text-sm font-medium text-accent">
             Source ↗
           </a>
-        </p>
+        </div>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
 export default function Projects() {
   return (
-    <Section id="projects" title="Projects">
-      <div className="mt-12">
-        {projects.map((p, i) => (
-          <ProjectRow key={p.title} project={p} flip={i % 2 === 1} />
-        ))}
-      </div>
-    </Section>
+    <section id="projects" aria-labelledby="projects-title" className="py-18 md:py-24">
+      <Container>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <Heading id="projects-title" eyebrow="My work">
+              Featured projects
+            </Heading>
+            <p className="mt-3 max-w-[440px] text-[15px]">What each project solves, how it's built, and the bug that took longest to fix.</p>
+          </div>
+          <a href={profile.github} {...external} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent no-underline hover:underline">
+            View all on GitHub <ArrowRight />
+          </a>
+        </div>
+        <Stagger as="div" gap={0.12} className="mt-10 grid gap-6 md:grid-cols-2">
+          {projects.map((p) => (
+            <ProjectCard key={p.title} project={p} />
+          ))}
+        </Stagger>
+      </Container>
+    </section>
   );
 }

@@ -1,55 +1,39 @@
 import type { ComponentProps, ReactNode } from "react";
+import { Reveal } from "./motion";
 
 export const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
 
-export function Container({ narrow, className, children }: { narrow?: boolean; className?: string; children: ReactNode }) {
-  return (
-    <div className={cx("mx-auto px-5 md:px-8", narrow ? "max-w-[calc(var(--container-prose)+4rem)]" : "max-w-site", className)}>
-      {children}
-    </div>
-  );
+export function Container({ className, children }: { className?: string; children: ReactNode }) {
+  return <div className={cx("mx-auto max-w-site px-5 md:px-8", className)}>{children}</div>;
 }
 
-export function Section({
-  id,
-  title,
-  narrow,
-  className,
-  glow,
-  children,
-}: {
-  id: string;
-  title: ReactNode;
-  narrow?: boolean;
-  className?: string;
-  /** Position/size classes for a decorative purple glow behind the section. */
-  glow?: string;
-  children: ReactNode;
-}) {
+/** Red eyebrow label + bold heading, the pattern every section in the design opens with. */
+export function Heading({ id, eyebrow, children, className }: { id: string; eyebrow: string; children: ReactNode; className?: string }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cx("relative isolate pt-18 md:pt-28", className)}>
-      {glow && <div aria-hidden="true" className={cx("glow", glow)} />}
-      <Container narrow={narrow}>
-        <h2 id={`${id}-title`} className="font-display text-[clamp(1.9rem,4vw,2.5rem)] leading-[1.2] tracking-[0.02em]">
-          {title}
-        </h2>
+    <Reveal className={className}>
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 id={id} className="mt-2 text-[clamp(1.6rem,3.2vw,2.1rem)] leading-[1.2] font-bold">
         {children}
-      </Container>
-    </section>
+      </h2>
+    </Reveal>
   );
 }
 
 const btnBase =
-  "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full px-6 text-base font-medium leading-none no-underline transition";
+  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium leading-none no-underline transition";
 
 const variants = {
-  solid: "bg-gradient text-white hover:brightness-110",
-  ghost: "bg-transparent text-ink ring-1 ring-inset ring-edge hover:ring-accent",
+  solid: "bg-accent text-white shadow-[0_8px_20px_-8px_var(--color-accent)] hover:bg-accent-dark",
+  outline: "bg-white text-ink ring-1 ring-inset ring-line hover:ring-ink/30",
+  outlineDark: "bg-transparent text-white ring-1 ring-inset ring-white/30 hover:ring-white",
+  outlineAccent: "bg-white text-accent ring-1 ring-inset ring-accent hover:bg-accent hover:text-white",
 };
 
-export const buttonClass = (variant: keyof typeof variants = "solid") => cx(btnBase, variants[variant]);
+export type ButtonVariant = keyof typeof variants;
 
-export function Button({ variant, className, ...props }: ComponentProps<"a"> & { variant?: keyof typeof variants }) {
+export const buttonClass = (variant: ButtonVariant = "solid") => cx(btnBase, variants[variant]);
+
+export function Button({ variant, className, ...props }: ComponentProps<"a"> & { variant?: ButtonVariant }) {
   return <a {...props} className={cx(buttonClass(variant), className)} />;
 }
 
@@ -57,12 +41,21 @@ export function Placeholder({ label, className }: { label?: string; className?: 
   return (
     <div
       className={cx(
-        "grid w-full place-items-center rounded-2xl border border-dashed border-line bg-surface-2 text-sm text-muted",
+        "grid w-full place-items-center border border-dashed border-ink/15 bg-tint text-sm text-muted",
         className ?? "aspect-[16/10]",
       )}
     >
       {label}
     </div>
+  );
+}
+
+/** Small monogram mark used in the header and footer. */
+export function Logo() {
+  return (
+    <span aria-hidden="true" className="inline-flex size-10 items-center justify-center rounded-lg bg-ink text-[15px] font-bold tracking-tight text-white">
+      B<span className="text-accent">S</span>
+    </span>
   );
 }
 

@@ -31,18 +31,26 @@ export const experience: Job[] = [
   { role: "Freelance / open source", meta: "Clients or repos · 20XX – now", outcome: "A merged PR or a shipped client project.", todo: true },
 ];
 
-// TODO: add an `icon` (SVG path or URL) to each once you have the logos.
-export const stack = [
-  "TypeScript",
-  "React",
-  "Node.js",
-  "Express",
-  "MySQL",
-  "Prisma",
-  "Flutter",
-  "Tailwind",
-  "Git",
-  "AWS S3",
+// The first four show as cards in the Skills section; the rest as smaller chips.
+// `mark` is the two-letter tile shown in place of a logo.
+export const stack: { name: string; mark: string; use: string }[] = [
+  { name: "TypeScript", mark: "TS", use: "Front and back end" },
+  { name: "React", mark: "Re", use: "Web interfaces" },
+  { name: "Node.js", mark: "No", use: "APIs and services" },
+  { name: "Flutter", mark: "Fl", use: "Mobile apps" },
+  { name: "Express", mark: "Ex", use: "" },
+  { name: "MySQL", mark: "My", use: "" },
+  { name: "Prisma", mark: "Pr", use: "" },
+  { name: "Tailwind", mark: "Tw", use: "" },
+  { name: "Git", mark: "Gi", use: "" },
+  { name: "AWS S3", mark: "S3", use: "" },
+];
+
+// Shown under the About text. Replace with real numbers or delete the row.
+export const stats = [
+  { value: "X+", label: "Years building software", todo: true },
+  { value: "X", label: "Apps shipped", todo: true },
+  { value: "X", label: "Clients or teams", todo: true },
 ];
 
 export type Project = {
