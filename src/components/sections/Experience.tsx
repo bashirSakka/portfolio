@@ -1,11 +1,12 @@
-import { experience, sectionInfo } from "../../data";
+import { education, experience, sectionInfo } from "../../data";
+import EducationCard from "../cards/EducationCard";
 import ExperienceCard from "../cards/ExperienceCard";
 import Stagger from "../motion/Stagger";
 import Container from "../ui/Container";
 import SectionHeading from "../ui/SectionHeading";
 
 /**
- * Work history as a 2-column list of cards.
+ * Work history, then education, as a 2-column list of cards.
  * Not in the Figma screen; kept because the portfolio brief asks for scannable experience.
  */
 export default function Experience() {
@@ -20,6 +21,9 @@ export default function Experience() {
         <Stagger as="ol" className="mt-10 grid gap-4 md:grid-cols-2">
           {experience.map((job, i) => (
             <ExperienceCard key={i} job={job} />
+          ))}
+          {education.map((e) => (
+            <EducationCard key={e.degree + e.meta} education={e} />
           ))}
         </Stagger>
       </Container>

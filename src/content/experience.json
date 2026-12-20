@@ -1,8 +1,5 @@
 {
   "items": [
-    { "role": "Full-Stack Developer", "meta": "Company · 20XX – now", "outcome": "One shipped outcome, ideally with a number.", "todo": true },
-    { "role": "Role", "meta": "Company · 20XX – 20XX", "outcome": "One shipped outcome, ideally with a number.", "todo": true },
-    { "role": "Role", "meta": "Company · 20XX – 20XX", "outcome": "One shipped outcome, ideally with a number.", "todo": true },
-    { "role": "Freelance / open source", "meta": "Clients or repos · 20XX – now", "outcome": "A merged PR or a shipped client project.", "todo": true }
+    { "role": "Full-Stack Developer", "meta": "Zinglow · Aug 2026 – now", "outcome": "" }
   ]
 }

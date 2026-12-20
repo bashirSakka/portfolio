@@ -29,8 +29,8 @@ public/                    Static files served as-is (favicon, resume PDF)
 ## Editing content (admin panel)
 
 Open `/admin/` on the live site (or http://localhost:5180/admin/ in dev) and sign in with GitHub.
-You can edit the profile, links, section order and headings, skills, stats, experience and
-projects, and upload images. Each save is a commit to the `main` branch; the host rebuilds the
+You can edit the profile, links, section order and headings, skills, stats, experience,
+education and projects, and upload images. Each save is a commit to the `main` branch; the host rebuilds the
 site from it in about a minute.
 
 Sign-in options:
@@ -49,7 +49,8 @@ Placeholders are marked "Still a placeholder" (`todo: true`) in the admin. Untic
 - [ ] Add `public/Bashir-Sakka-Resume.pdf` (the Download resume button points here)
 - [ ] Replace `you@example.com` (admin → Profile)
 - [ ] Replace `YOUR-HANDLE` in the LinkedIn URL (admin → Links)
-- [ ] Fill in real roles and dates in `experience`
+- [x] Fill in real roles and dates in `experience`
+- [ ] Add a shipped outcome for Zinglow (admin → Experience)
 - [ ] Fill in the projects and add case study pages (see DESIGN.md §4.2–4.3)
 - [ ] Upload a portrait and a work photo (admin → Profile)
 - [ ] Add an `og:image` and `og:url` once the site has a domain

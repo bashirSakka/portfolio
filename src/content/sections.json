@@ -17,7 +17,7 @@
       "title": "Featured projects",
       "intro": "What each project solves, how it's built, and the bug that took longest to fix."
     },
-    { "id": "experience", "label": "Experience", "visible": true, "eyebrow": "Experience", "title": "Where I've worked", "intro": "" },
+    { "id": "experience", "label": "Experience", "visible": true, "eyebrow": "Experience", "title": "Work and education", "intro": "" },
     {
       "id": "contact",
       "label": "Contact",

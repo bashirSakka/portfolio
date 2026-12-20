@@ -4,6 +4,7 @@
 //
 // `todo: true` marks a placeholder that still needs filling in; it has no visual effect.
 
+import educationJson from "./content/education.json";
 import experienceJson from "./content/experience.json";
 import linksJson from "./content/links.json";
 import profileJson from "./content/profile.json";
@@ -42,7 +43,10 @@ export type Section = {
   intro?: string;
 };
 
-export type Job = { role: string; meta: string; outcome: string; todo?: boolean };
+/** `outcome` is hidden on the card when empty. */
+export type Job = { role: string; meta: string; outcome?: string; todo?: boolean };
+
+export type Education = { degree: string; meta: string };
 
 export type Tool = {
   name: string;
@@ -71,6 +75,7 @@ export const profile: Profile = profileJson;
 export const links: SocialLink[] = linksJson.items;
 export const sections = (sectionsJson.items as Section[]).filter((s) => s.visible);
 export const experience: Job[] = experienceJson.items;
+export const education: Education[] = educationJson.items;
 export const stack: Tool[] = stackJson.items;
 // Shown under the About text; the first one also floats on the About photo.
 export const stats: Stat[] = statsJson.items;

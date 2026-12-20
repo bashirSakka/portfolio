@@ -3,7 +3,7 @@ import type { Job } from "../../data";
 import { cx } from "../../lib/cx";
 import { fadeUp } from "../../lib/motion";
 
-/** One job: role, company and dates, and one shipped outcome. Renders an <li> for a <Stagger as="ol">. */
+/** One job: role, company and dates, and one shipped outcome if there is one. Renders an <li> for a <Stagger as="ol">. */
 export default function ExperienceCard({ job }: { job: Job }) {
   return (
     <motion.li
@@ -12,7 +12,7 @@ export default function ExperienceCard({ job }: { job: Job }) {
     >
       <h3 className="text-[17px] font-semibold">{job.role}</h3>
       <p className="text-[13px] text-muted">{job.meta}</p>
-      <p className="mt-3 text-[15px]">{job.outcome}</p>
+      {job.outcome && <p className="mt-3 text-[15px]">{job.outcome}</p>}
     </motion.li>
   );
 }

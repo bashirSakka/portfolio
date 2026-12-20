@@ -138,8 +138,23 @@ collections:
             fields:
               - { name: role, label: Role, widget: string }
               - { name: meta, label: Company and dates, widget: string, hint: "e.g. Acme · 2022 – now" }
-              - { name: outcome, label: Shipped outcome, widget: text, hint: "One result, ideally with a number." }
+              - { name: outcome, label: Shipped outcome, widget: text, required: false, hint: "One result, ideally with a number. Hidden when empty." }
               - { name: todo, label: Still a placeholder, widget: boolean, default: false, required: false }
+
+      # -------------------------------------------------------------- Education
+      - name: education
+        label: Education
+        file: src/content/education.json
+        fields:
+          - name: items
+            label: Degrees
+            label_singular: Degree
+            widget: list
+            summary: "{{degree}} — {{meta}}"
+            hint: "Shown after the jobs in the Experience section."
+            fields:
+              - { name: degree, label: Degree, widget: string }
+              - { name: meta, label: School and dates, widget: string, hint: "e.g. University · Class of 2027" }
 
       # --------------------------------------------------------------- Projects
       - name: projects
