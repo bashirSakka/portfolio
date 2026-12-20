@@ -86,16 +86,16 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Handwritten note: over the portrait's top-right corner below lg, top of the side strip from lg up. */}
+          {/* Handwritten note: top of the side strip. Only from lg up; on smaller screens it would cover the photo. */}
           <motion.div
             variants={noteIn(-12)}
-            className="absolute top-5 right-2 text-[22px] md:text-[26px] lg:top-14 lg:right-0 lg:text-[30px]"
+            className="absolute top-14 right-0 hidden text-[30px] lg:block"
           >
             <HandwrittenNote lines={["From Idea", "To Shipped", "Product"]} underline />
           </motion.div>
 
-          {/* Scroll cue: hidden on phones, portrait's bottom-right on tablets, bottom of the side strip from lg up. */}
-          <motion.div variants={fadeIn(1.3)} className="absolute right-3 bottom-6 hidden md:block lg:right-12 lg:bottom-12">
+          {/* Scroll cue: bottom of the side strip. Only from lg up, for the same reason. */}
+          <motion.div variants={fadeIn(1.3)} className="absolute right-12 bottom-12 hidden lg:block">
             <ScrollCue href="#skills" hint="to my stack" />
           </motion.div>
         </PhotoStage>

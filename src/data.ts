@@ -20,7 +20,7 @@ export type Profile = {
   about: { text: string; todo?: boolean };
   /** Hero portrait. Empty shows a placeholder. */
   portrait?: string;
-  /** About section photo. Empty shows a placeholder. */
+  /** About section photo. Empty hides the photo block. */
   workPhoto?: string;
   resume: string;
   email: { address: string; todo?: boolean };

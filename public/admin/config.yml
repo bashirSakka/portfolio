@@ -35,7 +35,7 @@ collections:
               - { name: text, label: Text, widget: text }
               - { name: todo, label: Still a placeholder, widget: boolean, default: false, required: false }
           - { name: portrait, label: Portrait (hero), widget: image, required: false, hint: "A transparent cut-out works best. Leave empty for a placeholder." }
-          - { name: workPhoto, label: Photo at work (About), widget: image, required: false }
+          - { name: workPhoto, label: Photo at work (About), widget: image, required: false, hint: "Leave empty to hide the photo block." }
           - { name: resume, label: Resume PDF, widget: file, hint: "Linked from the Download CV button." }
           - name: email
             label: Email

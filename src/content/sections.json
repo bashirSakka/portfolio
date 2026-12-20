@@ -6,7 +6,7 @@
       "visible": true,
       "eyebrow": "My stack",
       "title": "Tools I ship with every week",
-      "intro": "One language across the web, the API and the database layer, plus Flutter when the product needs a mobile app."
+      "intro": "One language across the web, the API and the database layer, plus Flutter for mobile apps and PHP or WordPress for sites and stores."
     },
     { "id": "about", "label": "About", "visible": true, "eyebrow": "About me", "title": "", "intro": "" },
     {
