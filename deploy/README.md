@@ -5,7 +5,7 @@ One domain, two hosts:
 | Address | What | Where |
 |---|---|---|
 | `yourdomain.com` | Portfolio | Cloudflare Pages (free) |
-| `demos.yourdomain.com/furqan` | Furqan | Paid cPanel hosting |
+| `demos.yourdomain.com/musaed` | Musaed | Paid cPanel hosting |
 | `demos.yourdomain.com/blog` | Bashir Blog | Paid cPanel hosting |
 | `demos.yourdomain.com/toyup` | ToyUp | Paid cPanel hosting |
 
@@ -49,14 +49,14 @@ python deploy/build.py yourdomain.com
 Enter the main domain only; the script adds `demos.` itself. These files appear in `deploy/out/`, which git ignores:
 
 - `demos.zip`: all three sites
-- `furqan.sql`, `blog.sql`, `toyup.sql`: one database each
+- `musaed.sql`, `blog.sql`, `toyup.sql`: one database each
 - `PASSWORDS.txt`: new admin passwords for the blog and ToyUp. Keep it private and never upload it.
 
 Each build makes new passwords, so always use files from the same build.
 
 ## 5. Create the databases
 
-In cPanel, do this once for each of Furqan, the blog and ToyUp:
+In cPanel, do this once for each of Musaed, the blog and ToyUp:
 
 1. **MySQL Databases**: create a database and a user with a strong password, then add the user to the database with all privileges.
 2. **phpMyAdmin**: open the new, empty database and import the matching `.sql` file.
@@ -64,9 +64,9 @@ In cPanel, do this once for each of Furqan, the blog and ToyUp:
 ## 6. Upload the sites
 
 1. In **File Manager**, turn on **Show Hidden Files**.
-2. Upload `demos.zip` into the `demos` folder and extract it there. You should see `furqan`, `blog`, `toyup` and `.htaccess`. Delete the zip from the server.
+2. Upload `demos.zip` into the `demos` folder and extract it there. You should see `musaed`, `blog`, `toyup` and `.htaccess`. Delete the zip from the server.
 3. Replace each `CHANGE_ME` with that site's database name, user and password:
-   - `furqan/Config/config.local.php`
+   - `musaed/Config/config.local.php`
    - `blog/src/app/core/config.local.php`
    - `toyup/wp-config.php`
 4. **MultiPHP Manager**: set `demos.yourdomain.com` to PHP 8.3.
@@ -77,8 +77,8 @@ In cPanel, do this once for each of Furqan, the blog and ToyUp:
 
 - [ ] `yourdomain.com` shows the portfolio
 - [ ] `demos.yourdomain.com` sends you to the portfolio
-- [ ] `/furqan`: sign in with the details shown on its login page. Search works, and deleting something shows the read-only message.
-- [ ] `/furqan/Config/config.local.php` says Forbidden
+- [ ] `/musaed`: sign in with the details shown on its login page. Search works, and deleting something shows the read-only message.
+- [ ] `/musaed/Config/config.local.php` says Forbidden
 - [ ] `/blog`: the home page loads, and you can sign in with the details in `PASSWORDS.txt`
 - [ ] `/toyup`: the shop, a product, the cart and the checkout load, and you can sign in at `/toyup/wp-admin/`
 
@@ -87,7 +87,7 @@ Then add the three links to the portfolio's projects.
 ## Good to know
 
 - **Updating a demo later:** upload only the changed files. Extracting a new `demos.zip` over the old one resets the three settings files to `CHANGE_ME`.
-- **Furqan** is read-only and uses made-up people. Never import the real database into it.
+- **Musaed** is read-only and uses made-up people. Never import the real database into it.
 - **Blog** visitors can sign up and comment, so look in now and then for spam.
 - **ToyUp** is hidden from search engines because it is a demo shop. Keep WordPress and WooCommerce updated.
 - The build only reads your local databases. Readers' names, emails, birthdays and photos are removed from the blog copy; posts and comment text are kept as they are.

@@ -175,6 +175,6 @@ collections:
               - { name: architecture, label: Architecture, widget: text, hint: "Why this database, framework and hosting, and what you skipped." }
               - { name: hardestBug, label: Hardest bug, widget: text, hint: "One real failure mode and how you fixed it." }
               - { name: tags, label: Tags, widget: list, hint: "Comma-separated, e.g. React, Node.js" }
-              - { name: live, label: Live demo URL, widget: string }
-              - { name: source, label: Source repo URL, widget: string }
+              - { name: live, label: Live demo URL, widget: string, required: false, hint: "Hidden when empty." }
+              - { name: source, label: Source repo URL, widget: string, required: false, hint: "Hidden when empty." }
               - { name: todo, label: Still a placeholder, widget: boolean, default: false, required: false }

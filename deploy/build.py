@@ -1,7 +1,7 @@
-"""Build the upload package for the three demo sites (Furqan, Bashir Blog, ToyUp).
+"""Build the upload package for the three demo sites (Musaed, Bashir Blog, ToyUp).
 
 Usage:  python deploy/build.py example.com
-Makes demos.zip (demos.example.com/furqan, /blog and /toyup) and one .sql per site in deploy/out/.
+Makes demos.zip (demos.example.com/musaed, /blog and /toyup) and one .sql per site in deploy/out/.
 
 Local databases are only read. Clean-up of private data happens in a temporary MySQL server
 that is deleted at the end.
@@ -16,7 +16,7 @@ PHP = next((LARAGON / "bin/php").glob("*/php.exe"))
 WP_CLI = LARAGON / "bin/wp-cli/wp-cli.phar"
 BLOG = LARAGON / "www/Blog_System"
 TOYUP = LARAGON / "www/toyshop-wp"
-FURQAN = Path(__file__).resolve().parents[2] / "Furqan1"
+MUSAED = Path(__file__).resolve().parents[2] / "Furqan1"  # the repo keeps its old name
 LOCAL_PORT = 3308
 OUT = Path(__file__).resolve().parent / "out"
 
@@ -78,22 +78,22 @@ def tree(root, sub="", skip=lambda rel: False):
             yield p, rel
 
 
-def build_furqan(port, domain):
-    schema = (FURQAN / "database/schema.sql").read_text("utf-8")
+def build_musaed(port, domain):
+    schema = (MUSAED / "database/schema.sql").read_text("utf-8")
     # The host creates the database, and its user may not create others.
     schema = re.sub(r"CREATE DATABASE.*?;|USE `furqan`;", "", schema, flags=re.S)
-    data = "\n".join((FURQAN / f"database/{n}.sql").read_text("utf-8") for n in ("seed", "demo"))
+    data = "\n".join((MUSAED / f"database/{n}.sql").read_text("utf-8") for n in ("seed", "demo"))
     full = schema + "\n" + data
-    sql(port, "CREATE DATABASE furqan")
-    sql(port, full, "furqan")  # proves the import works
-    (OUT / "furqan.sql").write_text(full, "utf-8", newline="\n")
+    sql(port, "CREATE DATABASE musaed")
+    sql(port, full, "musaed")  # proves the import works
+    (OUT / "musaed.sql").write_text(full, "utf-8", newline="\n")
 
     files = []
     for folder in ("Assets", "Components", "Config", "Controller", "Lang", "Model", "Views",
                    "node_modules/bootstrap/dist", "node_modules/bootstrap-icons/font"):
-        files += tree(FURQAN, folder, lambda r: r.endswith(("config.local.php", ".map")))
-    files += [(FURQAN / n, n) for n in ("index.php", ".htaccess", "LOGO.jpg")]
-    files.append(((FURQAN / "Config/config.local.example.php").read_bytes(), "Config/config.local.php"))
+        files += tree(MUSAED, folder, lambda r: r.endswith(("config.local.php", ".map")))
+    files += [(MUSAED / n, n) for n in ("index.php", ".htaccess")]
+    files.append(((MUSAED / "Config/config.local.example.php").read_bytes(), "Config/config.local.php"))
     return "", files
 
 
@@ -200,7 +200,7 @@ def main():
         proc, port = start_mysql(tmp)
         try:
             with ThreadPoolExecutor(3) as pool:
-                jobs = {"furqan": pool.submit(build_furqan, port, domain), "blog": pool.submit(build_blog, port, domain),
+                jobs = {"musaed": pool.submit(build_musaed, port, domain), "blog": pool.submit(build_blog, port, domain),
                         "toyup": pool.submit(build_toyup, port, domain, tmp / "toyup")}
                 built = {name: job.result() for name, job in jobs.items()}
         finally:
