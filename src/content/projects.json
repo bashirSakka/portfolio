@@ -7,7 +7,7 @@
       "architecture": "A custom WooCommerce theme built from a front end I coded by hand, with a design based on RadiusTheme's Toyup demo. WooCommerce handles products, orders and accounts, so I could focus on the storefront. I skipped page builders and a front-end framework to keep the pages light.",
       "hardestBug": "The first version of the home page downloaded 6.4 MB. Converting images to WebP, lazy loading them and cutting requests brought the first load down to 1.0 MB.",
       "tags": ["WordPress", "WooCommerce", "PHP", "SCSS", "JavaScript"],
-      "live": "",
+      "live": "https://demos.hereisbashir.tech/toyup/",
       "source": "https://github.com/bashirSakka/toy-store",
       "image": "/uploads/toyup-home.webp",
       "todo": true
@@ -19,7 +19,7 @@
       "architecture": "Plain PHP and MySQL with a small router, so it runs on low-cost shared hosting with no build step. Foreign keys keep people and aid records consistent. I skipped a framework because the app has only a handful of screens.",
       "hardestBug": "Filtering by year showed results but ignored the year. The form sent one field name while the server read another, and it compared a year with a full date. I fixed both and now reject values that aren't a year.",
       "tags": ["PHP", "MySQL", "Bootstrap", "Arabic / RTL"],
-      "live": "",
+      "live": "https://demos.hereisbashir.tech/musaed/",
       "source": "",
       "image": "/uploads/musaed-dashboard.webp",
       "todo": true
@@ -31,7 +31,7 @@
       "architecture": "My own MVC structure in PHP, with Composer autoloading and MySQL. I skipped Laravel on purpose, to learn how routing, controllers and models work underneath a framework.",
       "hardestBug": "The news feed ran six extra database queries for every post, and each one opened a new connection. I combined them into a single feed query on one shared connection.",
       "tags": ["PHP", "MySQL", "Bootstrap", "Composer"],
-      "live": "",
+      "live": "https://demos.hereisbashir.tech/blog/",
       "source": "https://github.com/bashirSakka/BashirBlog",
       "image": "/uploads/blog-news.webp",
       "todo": true

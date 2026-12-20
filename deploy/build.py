@@ -68,7 +68,11 @@ def make_zip(target, files):
     """files: iterable of (path on disk or bytes, name in the zip)"""
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for src, name in files:
-            z.writestr(name, src) if isinstance(src, bytes) else z.write(src, name)
+            info = zipfile.ZipInfo(name, time.localtime()[:6]) if isinstance(src, bytes) else zipfile.ZipInfo.from_file(src, name)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            # Readable by the web server: with Python's default (0600) it ignores .htaccess files.
+            info.external_attr = 0o100644 << 16
+            z.writestr(info, src if isinstance(src, bytes) else src.read_bytes(), compresslevel=6)
 
 
 def tree(root, sub="", skip=lambda rel: False):
@@ -118,7 +122,7 @@ def build_blog(port, domain):
     files += tree(BLOG, "vendor", lambda r: "/.git/" in r)
     files += [(BLOG / "index.php", "index.php"), (BLOG / ".htaccess", ".htaccess")]
     config = (BLOG / "src/app/core/config.local.example.php").read_text("utf-8")
-    config = config.replace("blog.example.com", f"demos.{domain}/blog")
+    config = config.replace("blog.example.com", f"demos.{domain}/blog").replace("no-reply@example.com", f"no-reply@{domain}")
     files.append((config.encode(), "src/app/core/config.local.php"))
     return f"Bashir Blog  https://demos.{domain}/blog/Login\n  email: {' or '.join(admins)}\n  password: {admin_pw}\n", files
 
@@ -170,6 +174,7 @@ def build_toyup(port, domain, stage):
         DELETE FROM wp_woocommerce_sessions;
         DELETE FROM wp_usermeta WHERE meta_key = 'session_tokens';
         DELETE FROM wp_options WHERE option_name LIKE '%\\_transient\\_%';
+        DELETE FROM wp_options WHERE option_name = 'rewrite_rules'; -- WordPress rebuilds these on the first visit
         UPDATE wp_comments SET comment_author_IP = '';
         UPDATE wp_options SET option_value = '0' WHERE option_name = 'blog_public'; -- demo: keep out of search
     """, "toyup")
