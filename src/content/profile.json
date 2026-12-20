@@ -1,0 +1,13 @@
+{
+  "name": "Bashir Sakka",
+  "role": "Full-stack developer",
+  "intro": "I build web apps, internal business tools and the mobile apps that go with them, in TypeScript, React and Node.js on MySQL, plus Flutter for mobile.",
+  "about": {
+    "text": "I'm a full-stack developer at Zinglow, with a bachelor's in Computer and Communication Engineering from Lebanese International University. I build web apps, internal business tools and mobile apps."
+  },
+  "portrait": "/uploads/bashir-portrait.webp",
+  "workPhoto": "",
+  "resume": "/Bashir-Sakka-Resume.pdf",
+  "email": { "address": "bashirsakka003@gmail.com" },
+  "source": "https://github.com/bashirSakka/portfolio"
+}

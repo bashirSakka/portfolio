@@ -1,0 +1,5 @@
+node_modules
+dist
+
+# Upload packages made by deploy/build.py (contain passwords and database copies)
+deploy/out

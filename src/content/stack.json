@@ -1,0 +1,16 @@
+{
+  "items": [
+    { "name": "TypeScript", "use": "Front and back end", "icon": "typescript" },
+    { "name": "React", "use": "Web interfaces", "icon": "react" },
+    { "name": "Node.js", "use": "APIs and services", "icon": "nodejs" },
+    { "name": "Flutter", "use": "Mobile apps", "icon": "flutter" },
+    { "name": "Express" },
+    { "name": "PHP" },
+    { "name": "WordPress" },
+    { "name": "MySQL" },
+    { "name": "Prisma" },
+    { "name": "Tailwind" },
+    { "name": "Git" },
+    { "name": "AWS S3" }
+  ]
+}
