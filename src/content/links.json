@@ -1,6 +1,6 @@
 {
   "items": [
     { "label": "GitHub", "url": "https://github.com/bashirSakka", "icon": "github" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/YOUR-HANDLE", "icon": "linkedin", "todo": true }
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/bashir-sakka", "icon": "linkedin" }
   ]
 }

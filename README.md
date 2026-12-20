@@ -47,8 +47,8 @@ To add a field or an icon, edit `public/admin/config.yml` (and `src/lib/icons.ts
 Placeholders are marked "Still a placeholder" (`todo: true`) in the admin. Untick it once each one is filled in.
 
 - [ ] Add `public/Bashir-Sakka-Resume.pdf` (the Download resume button points here)
-- [ ] Replace `you@example.com` (admin → Profile)
-- [ ] Replace `YOUR-HANDLE` in the LinkedIn URL (admin → Links)
+- [x] Replace `you@example.com` (admin → Profile)
+- [x] Replace `YOUR-HANDLE` in the LinkedIn URL (admin → Links)
 - [x] Fill in real roles and dates in `experience`
 - [ ] Add a shipped outcome for Zinglow (admin → Experience)
 - [ ] Fill in the projects and add case study pages (see DESIGN.md §4.2–4.3)

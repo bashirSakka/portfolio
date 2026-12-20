@@ -5,6 +5,8 @@
     { "name": "Node.js", "use": "APIs and services", "icon": "nodejs" },
     { "name": "Flutter", "use": "Mobile apps", "icon": "flutter" },
     { "name": "Express" },
+    { "name": "PHP" },
+    { "name": "WordPress" },
     { "name": "MySQL" },
     { "name": "Prisma" },
     { "name": "Tailwind" },
