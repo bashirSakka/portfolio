@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Design tokens, matched by eye to the Figma screen (light page, red accent, dark CTA band).
+   Each becomes a utility: bg-bg, bg-tint, text-muted, border-line, text-accent, etc. */
+@theme {
+  --color-bg: #ffffff;
+  --color-tint: #f5f5f7;       /* hero band, image wells */
+  --color-line: #ececf0;
+  --color-ink: #111216;
+  --color-body: #4b4f5a;
+  --color-muted: #7a7f8c;
+  --color-accent: #e3262f;     /* buttons, highlighted name, eyebrows */
+  --color-accent-dark: #c51d25;
+  --color-night: #0e1116;      /* CTA band */
+
+  --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-script: "Caveat", "Segoe Script", cursive;
+
+  --container-site: 1180px;
+
+  --shadow-card: 0 10px 30px -12px rgb(17 18 22 / 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+  @media (width >= 48rem) {
+    html { scroll-padding-top: 84px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-bg font-sans text-base leading-[1.7] text-body antialiased;
+  }
+  h1, h2, h3 { @apply text-ink; }
+  a { text-underline-offset: 3px; }
+  :focus-visible {
+    @apply rounded outline-2 outline-offset-3 outline-accent;
+  }
+}
+
+/* Small red uppercase label above section headings ("MY SKILLS", "ABOUT ME"). */
+@utility eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Grid of faint dots used as decoration in the About section. */
+@utility dots {
+  background-image: radial-gradient(var(--color-accent) 1.5px, transparent 1.6px);
+  background-size: 16px 16px;
+  opacity: 0.35;
+}
