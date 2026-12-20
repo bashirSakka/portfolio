@@ -3,8 +3,8 @@ import { motion, type HTMLMotionProps } from "motion/react";
 
 /**
  * Wrapper for a slanted photo block (hero portrait, About photo). When at least 35% of it
- * is on screen it switches its children to "show", so children using photoRise / slantIn /
- * noteIn from lib/motion animate together.
+ * is on screen it switches its children to "show", so children using photoRise / slantIn
+ * from lib/motion animate together.
  *
  * Each stage watches its own position, so the two photos play separately, and they replay
  * every time they scroll back into view (once: false).

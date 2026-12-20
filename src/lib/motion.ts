@@ -40,12 +40,6 @@ export const slantIn = (angle: number): Variants => ({
   show: { opacity: 1, rotate: angle, scale: 1, transition: { duration: 1.5, delay: 0.35, ease } },
 });
 
-/** Handwritten note: slides in from the right, keeping its tilt, after the photo has landed. */
-export const noteIn = (tilt: number, delay = 0.9): Variants => ({
-  hidden: { opacity: 0, x: 24, rotate: tilt },
-  show: { opacity: 1, x: 0, rotate: tilt, transition: { duration: 1, delay, ease } },
-});
-
 /** Simple fade with a delay, for small extras like the scroll cue. */
 export const fadeIn = (delay = 0): Variants => ({
   hidden: { opacity: 0 },

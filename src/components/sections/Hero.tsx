@@ -1,20 +1,19 @@
 import { motion } from "motion/react";
 import { LuArrowRight, LuMail } from "react-icons/lu";
 import { profile } from "../../data";
-import { fadeIn, fadeUp, noteIn, photoRise, slantIn } from "../../lib/motion";
+import { fadeIn, fadeUp, photoRise, slantIn } from "../../lib/motion";
 import PhotoStage from "../motion/PhotoStage";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
-import HandwrittenNote from "../ui/HandwrittenNote";
 import Placeholder from "../ui/Placeholder";
 import ScrollCue from "../ui/ScrollCue";
 import SocialLinks from "../ui/SocialLinks";
 
 /**
  * Hero, split into two halves like the design:
- *  - left:  greeting, name (surname in red), role, intro, two buttons, social icons
+ *  - left:  greeting, name (surname in red), role, two buttons, social icons
  *  - right: portrait on a slanted red shape, plus (from lg up) a side strip holding the
- *           handwritten note at the top and the scroll cue at the bottom
+ *           scroll cue at the bottom
  */
 export default function Hero() {
   const [first, ...rest] = profile.name.split(" ");
@@ -40,9 +39,6 @@ export default function Hero() {
             {first} <span className="text-accent">{rest.join(" ")}</span>
             <span className="mt-1 block text-[clamp(1.5rem,3vw,2.1rem)] font-normal">{profile.role}</span>
           </motion.h1>
-          <motion.p variants={fadeUp} className="mt-5 max-w-[460px] text-[15px] text-body">
-            {profile.intro}
-          </motion.p>
           <motion.ul variants={fadeUp} className="mt-8 flex flex-wrap gap-3">
             <li>
               <Button href="#projects">
@@ -86,15 +82,7 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Handwritten note: top of the side strip. Only from lg up; on smaller screens it would cover the photo. */}
-          <motion.div
-            variants={noteIn(-12)}
-            className="absolute top-14 right-0 hidden text-[30px] lg:block"
-          >
-            <HandwrittenNote lines={["From Idea", "To Shipped", "Product"]} underline />
-          </motion.div>
-
-          {/* Scroll cue: bottom of the side strip. Only from lg up, for the same reason. */}
+          {/* Scroll cue: bottom of the side strip. Only from lg up; on smaller screens it would cover the photo. */}
           <motion.div variants={fadeIn(1.3)} className="absolute right-12 bottom-12 hidden lg:block">
             <ScrollCue href="#skills" hint="to my stack" />
           </motion.div>
