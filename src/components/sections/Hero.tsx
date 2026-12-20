@@ -47,7 +47,7 @@ export default function Hero() {
             </li>
             <li>
               <Button href="#contact" variant="outline">
-                Hire me <LuMail aria-hidden className="size-4" />
+                Let us connect <LuMail aria-hidden className="size-4" />
               </Button>
             </li>
           </motion.ul>
