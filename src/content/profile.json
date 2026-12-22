@@ -5,8 +5,8 @@
   "about": {
     "text": "I'm a full-stack developer at Zinglow, with a bachelor's in Computer and Communication Engineering from Lebanese International University. I build web apps, internal business tools and mobile apps."
   },
-  "portrait": "/uploads/bashir-portrait.webp",
-  "workPhoto": "",
+  "portrait": "/uploads/bashir-umbrella.webp",
+  "workPhoto": "/uploads/bashir-selfie.webp",
   "resume": "/Bashir-Sakka-Resume.pdf",
   "email": { "address": "bashirsakka003@gmail.com" },
   "source": "https://github.com/bashirSakka/portfolio"
