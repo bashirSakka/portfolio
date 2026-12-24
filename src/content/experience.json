@@ -1,5 +1,5 @@
 {
   "items": [
-    { "role": "Full-Stack Developer", "meta": "Zinglow · Aug 2026 – now", "outcome": "" }
+    { "role": "Full-Stack Developer", "meta": "Zinglow · Aug 2026 – now", "outcome": "A workforce management platform, now in testing, with a Flutter app, admin web portals and a backend. I built offline attendance, one-tap SOS alerts, team chat, payroll and hiring, and fixed about 30 race-condition and atomicity bugs. The app runs in English, Arabic and Urdu." }
   ]
 }
