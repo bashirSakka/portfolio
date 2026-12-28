@@ -35,6 +35,17 @@
       "source": "https://github.com/bashirSakka/BashirBlog",
       "image": "/uploads/blog-news.webp",
       "todo": true
+    },
+    {
+      "type": "Interactive UI",
+      "title": "Powerful",
+      "problem": "Most portfolio grids look alike and are easy to forget. Powerful is an experiment for visitors who like to explore: a fridge door where each sticker lifts, tilts and flies off to become the title of its own page.",
+      "architecture": "Plain JavaScript modules with GSAP for motion and Vite for the build. A small router I wrote keeps the address, Back button and refresh in step with the screen. I skipped React because the same sticker element has to move between views without being re-rendered. It works by keyboard and respects reduced-motion settings.",
+      "hardestBug": "Opening a project right after closing another could bring the fridge back over the new page. A delayed fade-in from the closing animation was still waiting to run. Every new fade now cancels the older ones first, including those that haven't started.",
+      "tags": ["JavaScript", "GSAP", "Vite", "CSS"],
+      "live": "",
+      "source": "https://github.com/bashirSakka/powerful",
+      "image": "/uploads/powerful-fridge.webp"
     }
   ]
 }
